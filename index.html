@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SUJI S | Fullstack Developer Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        /* CSS is embedded here using <style> tags (Internal CSS) */
+
+        /* --- 1. CSS Reset & Variables --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --background-dark: #1a1a1a; 
+            --primary-text: #ffffff;
+            --accent-orange: #ff6f00; /* Vibrant orange for highlights */
+            --secondary-bg: #333333;
+            --font-family: 'Montserrat', sans-serif;
+            --nav-height: 70px;
+        }
+
+        body {
+            background-color: var(--background-dark);
+            color: var(--primary-text);
+            font-family: var(--font-family);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        a {
+            color: var(--primary-text);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        a:hover {
+            color: var(--accent-orange);
+        }
+
+        /* --- 2. Utility Classes & Buttons --- */
+        .section-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 100px 5%;
+        }
+
+        .section-title {
+            font-size: 2.5em;
+            font-weight: 800;
+            margin-bottom: 5px;
+            text-align: center;
+            color: var(--primary-text);
+        }
+        
+        .section-subtitle {
+            font-size: 1.1em;
+            color: var(--accent-orange);
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .divider {
+            display: block;
+            width: 80px;
+            height: 3px;
+            background-color: var(--accent-orange);
+            margin: 0px auto 40px auto;
+        }
+        
+        .btn {
+            display: inline-flex; 
+            align-items: center;
+            gap: 8px; 
+            padding: 12px 25px;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s, border-color 0.3s;
+            border: 1px solid transparent; 
+        }
+
+        .btn-primary {
+            background-color: var(--accent-orange);
+            color: var(--primary-text);
+            border-color: var(--accent-orange); 
+            text-transform: uppercase;
+        }
+
+        .btn-primary:hover {
+            background-color: #e66a00;
+            border-color: #e66a00;
+        }
+
+        .btn-secondary {
+            background-color: transparent; 
+            color: var(--primary-text);
+            border: 1px solid var(--primary-text); 
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--secondary-bg); 
+            border-color: var(--secondary-bg);
+        }
+
+        /* --- 3. Header and Navigation --- */
+        .main-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 5%;
+            height: var(--nav-height);
+            background-color: var(--background-dark);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .logo {
+            font-size: 1.5em;
+            font-weight: 600;
+        }
+
+        .desktop-nav ul {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .desktop-nav .btn-primary {
+            padding: 8px 18px; 
+            font-size: 0.9em;
+        }
+        
+        .menu-toggle {
+            display: none; 
+        }
+
+        /* --- 4. Hero Section --- */
+        #home {
+            min-height: calc(100vh - var(--nav-height));
+            display: flex; 
+            justify-content: center; /* Center content horizontally */
+            align-items: center;
+            text-align: left; 
+        }
+
+        .hero-content {
+            flex: 1;
+            max-width: 800px; /* Limit hero text width for readability */
+        }
+
+        .greeting {
+            font-size: 1.1em;
+            color: #ccc;
+            margin-bottom: 5px;
+        }
+
+        .hero-content h1 {
+            font-size: 3.8em;
+            margin: 0 0 5px 0;
+            font-weight: 800;
+            line-height: 1.1;
+        }
+
+        .developer-role {
+            font-size: 2em;
+            font-weight: 600;
+            color: var(--accent-orange);
+            margin-bottom: 25px;
+        }
+
+        .description {
+            font-size: 1.1em;
+            color: #c0c0c0;
+            margin-bottom: 40px;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 20px;
+        }
+
+        /* Removed: .hero-illustration styles */
+        
+        /* --- 5. About Me Section (No Photo) --- */
+        #about {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 40px;
+        }
+        
+        #about .section-title {
+            text-align: center;
+            padding-bottom: 5px;
+        }
+        
+        .about-content {
+            max-width: 900px; 
+            text-align: left; 
+        }
+
+        .about-content p {
+            font-size: 1.1em;
+            color: #c0c0c0;
+            margin-bottom: 20px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .info-item strong {
+            color: var(--accent-orange);
+            font-weight: 600;
+        }
+        
+        /* Removed: .about-photo-container styles */
+        
+        /* --- 6. Contact Section --- */
+        .contact-grid {
+            display: flex;
+            gap: 50px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .contact-form, .contact-info {
+            flex: 1;
+        }
+
+        .contact-form form {
+            display: grid;
+            gap: 20px;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 20px;
+        }
+
+        .form-row input {
+            flex: 1;
+        }
+        
+        .contact-form input, .contact-form textarea {
+            width: 100%;
+            padding: 15px;
+            background-color: var(--secondary-bg);
+            border: 1px solid #444;
+            color: var(--primary-text);
+            border-radius: 5px;
+            font-family: var(--font-family);
+            resize: vertical;
+        }
+        
+        .contact-info h4 {
+            font-size: 1.5em;
+            color: var(--primary-text);
+            margin-bottom: 25px;
+        }
+
+        .info-item-contact {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            color: #ccc;
+        }
+        
+        .info-item-contact i {
+            color: var(--accent-orange);
+            font-size: 1.2em;
+        }
+        
+        .social-icons a {
+            margin-right: 15px;
+            font-size: 1.5em;
+        }
+
+        /* --- 7. Projects/Blog Grid --- */
+        .project-grid, .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .card {
+            background-color: var(--secondary-bg);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .card-img {
+            height: 200px;
+            background-color: #555; 
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+            color: var(--primary-text);
+            border-bottom: 3px solid var(--accent-orange);
+        }
+
+        .card-content {
+            padding: 20px;
+        }
+
+        .card-content h4 {
+            color: var(--accent-orange);
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+        
+        .card-content p {
+            color: #ccc;
+            font-size: 0.95em;
+        }
+
+        /* --- 8. Footer --- */
+        .main-footer {
+            text-align: center;
+            padding: 30px 5%;
+            border-top: 1px solid #333;
+            color: #999;
+            font-size: 0.9em;
+        }
+
+        /* --- 9. Responsiveness --- */
+        @media (max-width: 1024px) {
+            #home {
+                flex-direction: column;
+                text-align: center;
+            }
+            .hero-content {
+                max-width: 100%;
+                order: 2;
+            }
+            
+            .hero-actions {
+                 justify-content: center;
+            }
+            
+            .about-content {
+                max-width: 100%;
+                text-align: center;
+            }
+            
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-grid {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .desktop-nav { display: none; }
+            .menu-toggle { display: block; }
+            .hero-content h1 { font-size: 2.5em; }
+            .developer-role { font-size: 1.5em; }
+            .hero-actions { flex-direction: column; gap: 15px; }
+            .form-row { flex-direction: column; gap: 20px; }
+            .section-container { padding: 60px 5%; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="logo">SUJI S</div>
+        <nav class="desktop-nav">
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#projects">Project</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="#blog">Blog</a></li>
+                <li><a href="https://drive.google.com/file/d/1R_JDsVFKazMwk5Z_DzwiglZAl08xuWpu/view?usp=sharing" target="_blank" class="btn btn-primary">RESUME <i class="fa fa-download"></i></a></li>
+            </ul>
+        </nav>
+        <button class="menu-toggle"><i class="fa fa-bars"></i></button>
+    </header>
+
+    <section id="home" class="section-container">
+        <div class="hero-content">
+            <p class="greeting">Hello, I'm</p>
+            <h1>SUJI S</h1>
+            <h2 class="developer-role">A Fullstack Developer</h2>
+            <p class="description">
+                I am a passionate **Fullstack Developer** with a robust background in designing, developing, and deploying scalable web applications. I am proficient in creating responsive, user-friendly interfaces using **HTML**, **CSS**, and **JavaScript**, and I excel in translating complex requirements into intuitive user experiences.
+            </p>
+            <div class="hero-actions">
+                <a href="https://drive.google.com/file/d/1R_JDsVFKazMwk5Z_DzwiglZAl08xuWpu/view?usp=sharing" target="_blank" class="btn btn-primary">MY RESUME <i class="fa fa-download"></i></a>
+                <a href="#about" class="btn btn-secondary">ABOUT ME <i class="fa fa-arrow-right"></i></a>
+            </div>
+        </div>
+        
+        </section>
+
+    <section id="about" class="section-container">
+        <div class="about-content">
+            <p class="section-subtitle">Something About Myself</p>
+            <h3 class="section-title">About Me</h3>
+            
+            <p>I am a dedicated Fullstack Developer currently pursuing my **B.E in CSE** from 2022 to 2026 at Saveetha Engineering College, Anna University Chennai.</p>
+            
+            <p>I possess strong soft skills, including **Leadership**, **Teamwork**, and **Effective Communication**, alongside technical expertise in **JAVA**, **HTML**, **CSS**, **DBMS**, and **CLOUD**.</p>
+            
+            <div class="info-grid">
+                <div class="info-item"><strong>Name:</strong> SUJI S</div>
+                <div class="info-item"><strong>Phone:</strong> +6374722981</div>
+                <div class="info-item"><strong>Email:</strong> sujisec2004@gmail.com</div>
+                <div class="info-item"><strong>Address:</strong> Tiruvannamalai (Dis) City</div>
+                <div class="info-item"><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/suji-s-14a5b2292/" target="_blank">View Profile</a></div>
+                <div class="info-item"><strong>CGPA:</strong> 8.5</div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 30px;">
+                <a href="https://drive.google.com/file/d/1R_JDsVFKazMwk5Z_DzwiglZAl08xuWpu/view?usp=sharing" target="_blank" class="btn btn-primary">MY RESUME <i class="fa fa-download"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="section-container">
+        <p class="section-subtitle">Some of my recent Projects</p>
+        <h3 class="section-title">Featured Projects</h3>
+        <div class="divider"></div>
+        
+        <div class="project-grid">
+            
+            <div class="card">
+                <div class="card-img">Malware Detection Project</div>
+                <div class="card-content">
+                    <h4>Malware Detection Based on Antivirus</h4>
+                    <p>Developed a mini project as part of academic work, focusing on identifying and detecting malicious files using antivirus scanning techniques. I implemented algorithms to analyze file signatures and patterns for malware detection.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-img">Password Tool</div>
+                <div class="card-content">
+                    <h4>Password Strength Testing Tool</h4>
+                    <p>Completed during an internship at 'Arjune Vission Tech Solution'. This project was designed to evaluate and categorize the security levels of user passwords, developing strong analytical skills.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-img">JAVA / CLOUD / DBMS</div>
+                <div class="card-content">
+                    <h4>Core Technical Expertise</h4>
+                    <p>Proficiency demonstrated in core technical skills including **JAVA**, **DBMS**, and **CLOUD**, essential for building robust and scalable applications.</p>
+                </div>
+            </div>
+            
+        </div>
+    </section>
+
+    <section id="contact" class="section-container">
+        <p class="section-subtitle">Feel Free To Contact Me</p>
+        <h3 class="section-title" style="color: var(--accent-orange);">Get In Touch</h3>
+        <div class="divider"></div>
+        
+        <div class="contact-grid">
+            <div class="contact-form">
+                <h4 style="margin-bottom: 20px;">Send a Message</h4>
+                <form action="#" method="POST">
+                    <div class="form-row">
+                        <input type="text" name="name" placeholder="Name" required>
+                        <input type="email" name="email" placeholder="Email" required>
+                    </div>
+                    <input type="text" name="subject" placeholder="Subject">
+                    <textarea name="message" rows="6" placeholder="Message" required></textarea>
+                    <button type="submit" class="btn btn-primary" style="width: 150px;">SEND <i class="fa fa-paper-plane"></i></button>
+                </form>
+            </div>
+            
+            <div class="contact-info">
+                <h4>Contact Info</h4>
+                <div class="info-item-contact">
+                    <i class="fa fa-user"></i>
+                    <span>SUJI S</span>
+                </div>
+                <div class="info-item-contact">
+                    <i class="fa fa-phone"></i>
+                    <span>+6374722981</span>
+                </div>
+                <div class="info-item-contact">
+                    <i class="fa fa-envelope"></i>
+                    <span>sujisec2004@gmail.com</span>
+                </div>
+                <div class="info-item-contact">
+                    <i class="fa fa-map-marker-alt"></i>
+                    <span>Tiruvannamalai (Dis) City</span>
+                </div>
+                
+                <h4 style="margin-top: 40px;">Social</h4>
+                <div class="social-icons">
+                    <a href="https://www.linkedin.com/in/suji-s-14a5b2292/" target="_blank" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                    <a href="#" title="GitHub"><i class="fab fa-github"></i></a>
+                    <a href="#" title="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <footer class="main-footer">
+        © 2025 SUJI S.
+    </footer>
+
+</body>
+</html>
